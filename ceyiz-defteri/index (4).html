@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çeyiz Defterim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --zemin:#e8d8dd; --murdum:#3d2036; --gul:#b5586f; --ince:#7b6573;
+  --adacayi:#7d8f74; --tel:#c9a45c; --cizgi:#d8c0c8;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{font-variant-numeric:lining-nums;font-family:var(--sans);background:var(--zemin);color:var(--murdum);line-height:1.5;min-height:100vh}
+.sahne{max-width:960px;margin:0 auto;padding:18px 14px 40px}
+[hidden]{display:none!important}
+
+/* Bölüm ayraçları */
+.ayraclar{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.ayraclar::-webkit-scrollbar{display:none}
+.ayraclar button{flex:0 0 auto;font:500 .88rem var(--sans);min-height:40px;padding:0 16px;border-radius:4px 4px 14px 14px;border:1px solid #cdb3bc;background:#f6ebee;color:var(--murdum);cursor:pointer}
+.ayraclar button[aria-pressed="true"]{background:var(--adacayi);border-color:var(--adacayi);color:#fff}
+
+/* Kitap */
+.kitap{display:grid;grid-template-columns:1fr;border-radius:8px;
+  box-shadow:0 1px 0 #d9c4ca,0 3px 0 -1px #f1e5e8,0 5px 0 -2px #d9c4ca,0 26px 40px -22px rgba(61,32,54,.65)}
+.kitap.cift{grid-template-columns:1fr 1fr}
+.kitap.kapakmod{max-width:460px;margin:0 auto;width:100%}
+.yaprak{position:relative;background:linear-gradient(#fffaf8,#fbf1ee);padding:26px 24px 52px;min-height:580px}
+.kitap.tek .yaprak{border-radius:8px;box-shadow:inset 14px 0 16px -14px rgba(61,32,54,.3)}
+.cift .yaprak.sol{border-radius:8px 0 0 8px;box-shadow:inset -24px 0 24px -24px rgba(61,32,54,.45)}
+.cift .yaprak.sag{border-radius:0 8px 8px 0;box-shadow:inset 24px 0 24px -24px rgba(61,32,54,.45)}
+.no{position:absolute;left:0;right:0;bottom:18px;text-align:center;font:italic 500 1rem var(--serif);color:var(--ince)}
+.basl{text-align:center;font:italic 500 1rem var(--serif);color:var(--ince);padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid #ecdadf}
+
+/* Kapak */
+.yaprak.kapak{background:linear-gradient(140deg,#4d2a44,#2f1829);color:#ecd9a2;padding:0;
+  box-shadow:inset 12px 0 16px -6px rgba(0,0,0,.5)!important;border-radius:6px 12px 12px 6px!important}
+.kapak::before{content:"";position:absolute;inset:14px;border:3px double var(--tel);border-radius:4px;opacity:.8;pointer-events:none}
+.kapak-ic{min-height:580px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 34px;gap:16px}
+.kapak h1{font:600 3.1rem/1 var(--serif);letter-spacing:.01em;color:#f3e3b4}
+.sus{width:120px;height:1px;background:var(--tel);position:relative}
+.sus::after{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;background:var(--tel);transform:translateX(-50%) rotate(45deg)}
+.kapak-alt{font:italic 500 1.3rem var(--serif);color:#e3cfd6}
+.sayac{padding:5px 16px;border:1px dashed var(--tel);border-radius:20px;font-size:.88rem}
+.ac{margin-top:10px;min-height:46px;padding:0 28px;background:transparent;color:#f3e3b4;border:1px solid var(--tel);border-radius:3px;font:500 1rem var(--sans);cursor:pointer}
+.ac:hover{background:rgba(201,164,92,.18)}
+
+/* Eşya satırları */
+.esya{display:flex;gap:14px;align-items:flex-start;padding:14px 0 12px;border-bottom:1px dotted var(--cizgi)}
+.esya .metin{flex:1;min-width:0}
+.foto{flex:0 0 80px;width:80px;height:80px;object-fit:cover;background:#fff;padding:4px;border:1px solid #e6d3d8;box-shadow:0 5px 10px -6px rgba(61,32,54,.55);transform:rotate(-2.5deg);cursor:zoom-in}
+.esya:nth-of-type(even) .foto{transform:rotate(2deg)}
+.ust{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.esya h3{font:600 1.45rem/1.15 var(--serif);overflow-wrap:anywhere}
+.adet{font:600 1.25rem var(--serif);color:var(--k,var(--gul));white-space:nowrap}
+.alt{font-size:.8rem;color:var(--ince);margin-top:3px}
+.alt::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--k,var(--gul));margin-right:7px}
+.not{margin-top:5px;font:italic 500 1.12rem/1.35 var(--serif);overflow-wrap:anywhere}
+.bos{text-align:center;padding:60px 10px;font:italic 500 1.25rem var(--serif);color:var(--ince)}
+
+/* Form sayfası */
+.yaprak h2{font:600 1.9rem var(--serif);margin-bottom:4px}
+.yaprak .giris{font:italic 500 1.05rem var(--serif);color:var(--ince);margin-bottom:6px}
+label{display:block;font-size:.82rem;font-weight:500;color:var(--ince);margin:14px 0 0}
+input,select,textarea{width:100%;font:500 1.2rem var(--serif);color:var(--murdum);background:transparent;border:0;border-bottom:1.5px solid #cdb3bc;border-radius:0;padding:6px 2px;min-height:44px}
+textarea{resize:none;min-height:64px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-bottom-color:var(--gul);box-shadow:0 2px 0 var(--gul)}
+.satir{display:grid;grid-template-columns:1fr 90px;gap:14px}
+.ipucu{font-size:.78rem;color:var(--ince);margin-top:6px}
+button.ekle{width:100%;margin-top:18px;min-height:48px;border:0;border-radius:3px;background:var(--gul);color:#fff;font:500 1rem var(--sans);cursor:pointer}
+button.ekle:hover{background:#9e4660}
+button.ekle:disabled{opacity:.6;cursor:wait}
+.durum{margin-top:10px;font-size:.9rem;min-height:1.3em}
+.durum.hata{color:#a3263f}.durum.tamam{color:#4d6b45}
+
+input[type=file]{font:400 .9rem var(--sans);border-bottom:0;padding:8px 0;min-height:40px}
+.kapak-foto{width:130px;height:130px;object-fit:cover;border-radius:50%;border:3px double var(--tel);padding:3px;background:#2f1829}
+.buyuk{position:fixed;inset:0;z-index:10;background:rgba(40,16,34,.88);display:grid;place-items:center;padding:20px;cursor:zoom-out}
+.buyuk img{max-width:100%;max-height:88vh;border:8px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+
+/* Sayfa çevirme düğmeleri */
+.gezin{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px}
+.gezin button{min-height:44px;padding:0 20px;border-radius:22px;border:1px solid #b99aa6;background:transparent;color:var(--murdum);font:500 .95rem var(--sans);cursor:pointer}
+.gezin button:hover:not(:disabled){background:#f6ebee}
+.gezin button:disabled{opacity:.35;cursor:default}
+.gezin span{font:italic 500 1.05rem var(--serif);color:var(--ince);text-align:center}
+button:focus-visible{outline:2px solid var(--gul);outline-offset:2px}
+
+@media (prefers-reduced-motion:no-preference){
+  @keyframes cevir{from{opacity:0;transform:perspective(1300px) rotateY(var(--a))}to{opacity:1;transform:none}}
+  .yaprak.cevir{animation:cevir .5s ease-out}
+  .yaprak.sag{--a:-24deg;transform-origin:left center}
+  .yaprak.sol{--a:24deg;transform-origin:right center}
+}
+@media (max-width:420px){.yaprak{padding:22px 18px 52px}.kapak h1{font-size:2.7rem}}
+</style>
+</head>
+<body>
+<div class="sahne">
+  <div class="ayraclar" id="filtre" role="group" aria-label="Bölüme göre süz"></div>
+  <main class="kitap tek" id="kitap"></main>
+  <nav class="gezin" aria-label="Sayfa çevir">
+    <button type="button" id="onceki">‹ Önceki</button>
+    <span id="bilgi" aria-live="polite"></span>
+    <button type="button" id="sonraki">Sonraki ›</button>
+  </nav>
+</div>
+
+<!-- Form sayfası: JS bunu kitaba yerleştirir -->
+<div hidden>
+  <article class="yaprak" id="formSayfa">
+    <h2>Deftere yaz</h2>
+    <p class="giris">Yeni bir eşya, yeni bir satır.</p>
+    <form id="form" autocomplete="off">
+      <label for="esya">Eşya</label>
+      <input id="esya" maxlength="80" required placeholder="Nakışlı yatak örtüsü">
+      <div class="satir">
+        <div>
+          <label for="kategori">Bölüm</label>
+          <select id="kategori" required>
+            <option>Mutfak</option><option>Yatak Odası</option><option>Banyo</option>
+            <option>Salon</option><option>El Emeği</option><option>Diğer</option>
+          </select>
+        </div>
+        <div>
+          <label for="adet">Adet</label>
+          <input id="adet" type="number" inputmode="numeric" min="1" max="99" value="1" required>
+        </div>
+      </div>
+      <label for="notu">Not (isteğe bağlı)</label>
+      <textarea id="notu" maxlength="200" placeholder="Kim hazırladı, rengi nasıl?"></textarea>
+      <label for="ekleyen">Yazan kişi (isteğe bağlı)</label>
+      <input id="ekleyen" maxlength="40" placeholder="Takma ad yazabilirsiniz">
+      <label for="foto">Fotoğraf (isteğe bağlı)</label>
+      <input id="foto" type="file" accept="image/*">
+      <p class="ipucu">Yalnızca eşyanın fotoğrafı; kişi yüzü olmasın. Gerçek kişisel bilgi yazmayın. Defter herkese açıktır.</p>
+      <button class="ekle" id="gonder" type="submit">Deftere ekle</button>
+      <p class="durum" id="durum" role="status"></p>
+    </form>
+    <span class="no" id="formNo"></span>
+  </article>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://taikbdilrhhxdhlqeozg.supabase.co';   // Project URL'ini buraya yaz
+const SUPABASE_KEY = 'sb_publishable_AT5SCyvbrnXS7mCPk3X1mQ_FNAqHMsE';   // Yalnızca publishable key. Secret key ASLA!
+
+const BOLUMLER = ['Mutfak','Yatak Odası','Banyo','Salon','El Emeği','Diğer'];
+const RENK = {'Mutfak':'#b8914a','Yatak Odası':'#b5586f','Banyo':'#5f8a9a','Salon':'#7d8f74','El Emeği':'#8a5a9e','Diğer':'#7b6573'};
+const KAC = 4; // sayfa başına eşya
+const KAPAK_FOTO = ''; // İsteğe bağlı: kapak fotoğrafının dosya adı, örn. 'kapak.jpg'
+
+const $ = id => document.getElementById(id);
+const el = (t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
+const mq = matchMedia('(min-width:820px)');
+const hazirMi = !SUPABASE_URL.startsWith('SUPABASE') && !SUPABASE_KEY.startsWith('SUPABASE');
+const db = hazirMi ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}) : null;
+
+let hepsi=[], secili='Hepsi', cur=0, ozet='Defter açılıyor…';
+const formSayfa=$('formSayfa');
+
+function durumYaz(m,t){const d=$('durum'); d.textContent=m; d.className='durum '+(t||'');}
+
+function sayfalar(){
+  const veri = secili==='Hepsi' ? hepsi : hepsi.filter(x=>x.kategori===secili);
+  const parca=[]; for(let i=0;i<veri.length;i+=KAC) parca.push(veri.slice(i,i+KAC));
+  if(!parca.length) parca.push([]);
+  return [{t:'kapak'},{t:'form'},...parca.map(v=>({t:'liste',v}))];
+}
+
+function fotoUrl(p){ return (p && /^[a-z0-9-]+\.jpg$/.test(p)) ? SUPABASE_URL+'/storage/v1/object/public/ceyiz-foto/'+p : null; }
+function buyut(u,ad){
+  const o=el('div','buyuk'); const i=document.createElement('img'); i.src=u; i.alt=ad;
+  o.append(i); o.onclick=()=>o.remove(); document.body.append(o);
+}
+function fotoEl(u,ad){
+  const i=document.createElement('img'); i.className='foto'; i.src=u; i.alt=ad+' fotoğrafı';
+  i.onclick=()=>buyut(u,ad); return i;
+}
+async function kucult(file){
+  const b=await createImageBitmap(file), o=Math.min(1,900/Math.max(b.width,b.height));
+  const c=document.createElement('canvas'); c.width=Math.round(b.width*o); c.height=Math.round(b.height*o);
+  c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',0.8));
+}
+
+function kapak(){
+  const s=el('article','yaprak kapak'), ic=el('div','kapak-ic');
+  const b=el('button','ac','Defteri aç'); b.type='button'; b.onclick=()=>git(1);
+  if(KAPAK_FOTO){ const kf=document.createElement('img'); kf.className='kapak-foto'; kf.alt='Çeyiz'; kf.src=KAPAK_FOTO; ic.append(kf); }
+  ic.append(el('h1',null,'Çeyiz Defterim'), el('div','sus'), el('p','kapak-alt','Her eşyanın bir hikâyesi var.'), el('span','sayac',ozet), b);
+  s.append(ic); return s;
+}
+
+function liste(v,i){
+  const s=el('article','yaprak');
+  s.append(el('p','basl','Çeyiz Defterim'+(secili!=='Hepsi'?' · '+secili:'')));
+  if(!v.length) s.append(el('p','bos', hepsi.length?'Bu bölümde henüz eşya yok.':'Defter henüz boş. Önceki sayfadan ilk eşyayı yazın.'));
+  v.forEach(x=>{
+    const k=el('div','esya'); k.style.setProperty('--k',RENK[x.kategori]||RENK['Diğer']);
+    const u=el('div','ust'); u.append(el('h3',null,x.esya), el('span','adet','× '+x.adet));
+    const t=new Date(x.created_at).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+    const m=el('div','metin'); m.append(u, el('p','alt',x.kategori+' · '+t+(x.ekleyen?' · '+x.ekleyen:'')));
+    if(x.notu) m.append(el('p','not',x.notu));
+    const fu=fotoUrl(x.foto); if(fu) k.append(fotoEl(fu,x.esya));
+    k.append(m);
+    s.append(k);
+  });
+  s.append(el('span','no',String(i))); return s;
+}
+
+function render(anim){
+  const P=sayfalar(), L=P.length-1, cift=mq.matches;
+  const max = cift ? (L%2===0?L:L+1) : L;
+  if(cift) cur-=cur%2;
+  cur=Math.max(0,Math.min(cur,max));
+  const kitap=$('kitap');
+  kitap.className='kitap '+(!cift?'tek':(cur===0?'kapakmod':'cift'));
+  kitap.replaceChildren();
+  const yap=(i,taraf)=>{
+    const p=P[i]; let n;
+    if(!p) n=el('article','yaprak bos');
+    else if(p.t==='kapak') n=kapak();
+    else if(p.t==='form'){ n=formSayfa; n.className='yaprak'; $('formNo').textContent=i; }
+    else n=liste(p.v,i);
+    n.classList.add(taraf); if(anim) n.classList.add('cevir');
+    return n;
+  };
+  if(!cift) kitap.append(yap(cur,'sag'));
+  else { if(cur>0) kitap.append(yap(cur-1,'sol')); kitap.append(yap(cur,'sag')); }
+  $('onceki').disabled = cur===0;
+  $('sonraki').disabled = cur>=max;
+  if(cur===0) $('bilgi').textContent='Kapak';
+  else { const a=cift?cur-1:cur, b=cift?Math.min(cur,L):cur;
+    $('bilgi').textContent='Sayfa '+a+(b>a?'–'+b:'')+' / '+L; }
+}
+
+function git(n){ cur+=n*(mq.matches?2:1); render(true); }
+
+function filtreCiz(){
+  const kap=$('filtre'); kap.replaceChildren();
+  ['Hepsi',...BOLUMLER].forEach(ad=>{
+    const b=el('button',null,ad); b.type='button'; b.setAttribute('aria-pressed',String(ad===secili));
+    b.onclick=()=>{ secili=ad; cur=2; filtreCiz(); render(true); };
+    kap.append(b);
+  });
+}
+
+async function yukle(){
+  if(!hazirMi){ ozet='Bağlantı bekleniyor'; durumYaz('script içindeki SUPABASE_URL ve SUPABASE_KEY değerlerini doldurun.','hata'); return; }
+  const {data,error}=await db.from('ceyiz').select('*').order('created_at',{ascending:false});
+  if(error){ console.error(error); ozet='Defter açılamadı'; durumYaz('Liste okunamadı: '+error.message,'hata'); return; }
+  hepsi=data;
+  ozet=data.length+' kalem · '+data.reduce((t,x)=>t+x.adet,0)+' parça';
+}
+
+$('form').addEventListener('submit', async e=>{
+  e.preventDefault();
+  if(!hazirMi){ durumYaz('Önce Supabase bilgilerini girin.','hata'); return; }
+  const btn=$('gonder'); btn.disabled=true; durumYaz('Kaydediliyor…');
+  let foto=null; const dosya=$('foto').files[0];
+  if(dosya){
+    try{
+      if(!dosya.type.startsWith('image/')||dosya.size>15e6) throw new Error('JPG veya PNG, en çok 15 MB');
+      const blob=await kucult(dosya);
+      const ad=Date.now().toString(36)+Math.random().toString(36).slice(2,10)+'.jpg';
+      const r=await db.storage.from('ceyiz-foto').upload(ad,blob,{contentType:'image/jpeg'});
+      if(r.error) throw r.error;
+      foto=ad;
+    }catch(err){
+      console.error(err); btn.disabled=false; durumYaz('Fotoğraf yüklenemedi: '+(err.message||'dosyayı kontrol edin'),'hata'); return;
+    }
+  }
+  const kayit={
+    esya:$('esya').value.trim(), kategori:$('kategori').value,
+    adet:parseInt($('adet').value,10)||1,
+    notu:$('notu').value.trim()||null, ekleyen:$('ekleyen').value.trim()||null, foto
+  };
+  const {error}=await db.from('ceyiz').insert(kayit);
+  btn.disabled=false;
+  if(error){ console.error(error); durumYaz('Kaydedilemedi: '+error.message,'hata'); return; }
+  durumYaz('Deftere yazıldı. Sonraki sayfaya bakın.','tamam');
+  $('esya').value=''; $('notu').value=''; $('adet').value=1; $('foto').value='';
+  await yukle(); render(false);
+});
+
+$('onceki').onclick=()=>git(-1);
+$('sonraki').onclick=()=>git(1);
+mq.addEventListener('change',()=>render(false));
+document.addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if(e.key==='ArrowRight'&&!$('sonraki').disabled) git(1);
+  if(e.key==='ArrowLeft'&&!$('onceki').disabled) git(-1);
+});
+let x0=null;
+$('kitap').addEventListener('touchstart',e=>{ x0=e.target.closest('form')?null:e.touches[0].clientX; },{passive:true});
+$('kitap').addEventListener('touchend',e=>{
+  if(x0===null) return;
+  const dx=e.changedTouches[0].clientX-x0; x0=null;
+  if(dx<-60&&!$('sonraki').disabled) git(1);
+  if(dx>60&&!$('onceki').disabled) git(-1);
+});
+
+filtreCiz(); render(false); yukle().then(()=>render(false));
+</script>
+</body>
+</html>
